@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eikona"
+version = "1.0"
+description = "A professional color transfer and cinematic filter application."
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pillow",
+    "opencv-contrib-python",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = true
+link-mode = "copy"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+eikona = ["assets/*"]
+"eikona.ui.theme" = ["fonts/*.ttf"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/test_pipeline.py"]
+
+[tool.ruff]
+target-version = "py314"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_pipeline.py" = ["E402"]
+"tests/*.py" = ["F403", "F405"]
